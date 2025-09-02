@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
 class Header extends StatelessWidget {
-  Header({super.key});
-
-  var score = 0;
-  var tryCount = 0;
+  final int tryCount;
+  final int score;
+  Header({super.key, this.tryCount = 0, this.score = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +62,7 @@ class Header extends StatelessWidget {
               margin: EdgeInsets.only(top: 10, bottom: 10, left: 20),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(6),
-                color: Color(0xff94BEE5),
+                color: Color.fromARGB(255, 255, 255, 255),
               ),
               child: Center(child: Text('새 게임')),
             ),

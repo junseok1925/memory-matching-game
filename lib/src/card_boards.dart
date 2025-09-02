@@ -3,7 +3,10 @@ import 'package:memory_matching_game/src/card.dart';
 
 /// 메인 게임 보드 위젯
 class CardBoards extends StatefulWidget {
-  CardBoards({super.key});
+  final Function() updateTryCount; // 부모로 부터 updateTryCount 함수 전달 받음
+  final Function() updateScore; // 부모로 부터 updateScore 함수 전달 받음
+  CardBoards(
+      {super.key, required this.updateTryCount, required this.updateScore});
 
   @override
   State<CardBoards> createState() => _CardBoardsState();
@@ -37,18 +40,18 @@ class _CardBoardsState extends State<CardBoards> {
   /// 카드 클릭 시 실행되는 함수
   void onTapCard(int cardIndex) {
     print('$cardIndex 번째 카드를 선택함.');
-
     if (instantFirstCard == -1) {
       // 첫 번째 카드 선택
       instantFirstCard = cardIndex;
       print('첫 번째 카드 인덱스: $instantFirstCard');
     } else {
+      widget.updateTryCount(); // 부모 위젯의 시도 횟수 업데이트 함수 실행
       // 두 번째 카드 선택
       var firstCard = cards[instantFirstCard];
       var secondCard = cards[cardIndex];
-
       if (firstCard == secondCard) {
         // 두 카드가 같으면 성공
+        widget.updateScore(); // 부모 위젯의 점수 업데이트 함수 실행
         print('짝이 맞는 카드입니다.');
         instantFirstCard = -1; // 선택 초기화
       } else {
@@ -56,7 +59,6 @@ class _CardBoardsState extends State<CardBoards> {
         resetInstantCards(instantFirstCard, cardIndex);
       }
     }
-
     // 선택된 카드를 앞면으로 뒤집음
     setState(() {
       cardsFlippedState[cardIndex] = true;
